@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLOR & COACH | Vibrant DIY Creations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#FFD1DC',    /* Pastel Pink */
+                            mint: '#99EDC3',    /* Pastel Mint */
+                            yellow: '#FFFACD',  /* Pastel Yellow */
+                            lavender: '#E6E6FA',/* Pastel Lavender */
+                            blue: '#ACE5EE',    /* Pastel Blue */
+                            text: '#2D3436',    /* Dark Gray Text */
+                            primary: '#FF6B6B'  /* Vibrant Coral for accents */
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Quicksand', 'sans-serif'],
+                        'brand': ['Fredoka One', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap');
+        [x-cloak] { display: none !important; }
+
+        /* THEMATIC PRELOADER ANIMATION */
+        .craft-loader { display: flex; gap: 15px; }
+        .craft-tool {
+            font-size: 3rem; animation: toolJump 1.5s infinite ease-in-out;
+            color: #FF6B6B;
+        }
+        .craft-tool:nth-child(2) { animation-delay: 0.3s; }
+        .craft-tool:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes toolJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            50% { transform: translateY(-30px) rotate(15deg); opacity: 1; }
+        }
+
+        /* CARD HOVER EFFECT */
+        .product-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .product-card:hover { transform: translateY(-10px) rotate(1deg); }
+
+        /* BAG PULSE */
+        .bag-pulse { animation: pulseBg 0.5s ease-out; }
+        @keyframes pulseBg {
+            0% { transform: scale(1); background-color: #FF6B6B; }
+            50% { transform: scale(1.3); background-color: #ACE5EE; }
+            100% { transform: scale(1); background-color: #FF6B6B; }
+        }
+    </style>
+</head>
+<body class="bg-[#FCFCFC] text-brand-text font-sans" x-data="shopApp()">
+
+    <div id="loader" class="fixed inset-0 bg-[#FFFDF9] z-[100] flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="craft-loader mb-10">
+            <i class="fa-solid fa-paintbrush craft-tool"></i>
+            <i class="fa-solid fa-scissors craft-tool"></i>
+            <i class="fa-solid fa-hammer craft-tool"></i>
+        </div>
+        <p class="font-brand text-2xl text-brand-primary tracking-wide">Assembling Your Creative Studio...</p>
+    </div>
+
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-40 border-b-2 border-brand-mint py-3 px-6 md:px-12 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center border-2 border-brand-text">
+                <i class="fa-solid fa-palette text-white text-xl"></i>
+            </div>
+            <span class="font-brand text-2xl text-brand-text">COLOR & <span class="text-brand-primary">COACH</span></span>
+        </div>
+        
+        <div class="flex gap-8 items-center font-semibold text-sm uppercase tracking-wider text-brand-text">
+            <a href="#home" class="hover:text-brand-primary transition">Studio</a>
+            <a href="#products" class="hover:text-brand-primary transition">Creations</a>
+            <button @click="showCart = true" class="relative group">
+                <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center border-2 border-brand-text group-hover:bg-brand-mint transition-colors" :class="cartPulse ? 'bag-pulse' : ''">
+                    <i class="fa-solid fa-bag-shopping text-xl text-brand-text"></i>
+                </div>
+                <span class="absolute -top-1 -right-1 bg-brand-primary text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold border-2 border-brand-text" x-text="cart.length"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header id="home" class="min-h-screen flex items-center pt-24 px-6 md:px-20 bg-brand-yellow/30 relative overflow-hidden">
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2/5 h-auto opacity-70 pointer-events-none">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#FFD1DC" d="M44.7,-76.3C58.8,-69.1,71.8,-56.1,79.6,-40.3C87.4,-24.5,90,-5.9,86.6,11.5C83.2,28.9,73.8,45.2,60.8,56.9C47.8,68.6,31.2,75.7,14,79.1C-3.2,82.5,-21,82.2,-37,76C-53,69.8,-67.2,57.7,-76,42.5C-84.8,27.3,-88.2,9.1,-85.8,-8.2C-83.3,-25.5,-75,-41.8,-63.1,-51.9C-51.2,-62.1,-35.7,-66,-20.4,-72.6C-5.1,-79.2,10.6,-83.5,44.7,-76.3Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+        <div class="max-w-4xl z-10" data-aos="fade-up">
+            <div class="inline-block bg-brand-mint px-4 py-1 rounded-full border-2 border-brand-text mb-6">
+                <p class="text-brand-text uppercase font-semibold text-xs tracking-wider">Your Colorful Canvas Awaits</p>
+            </div>
+            <h1 class="font-brand text-6xl md:text-8xl leading-tight text-brand-text mb-10">DIY Kits <br> That <span class="text-brand-primary underline decoration-brand-blue decoration-4">POP!</span></h1>
+            <p class="text-xl text-brand-text/80 max-w-xl mb-12 font-medium">Banish boring! Our all-in-one kits bring vibrant, pastel perfection to your home. Craft your color today.</p>
+            <a href="#products" class="bg-brand-primary text-white px-10 py-5 rounded-full font-brand text-lg tracking-wider border-2 border-brand-text shadow-[4px_4px_0px_#2D3436] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-300">Shop the Rainbow</a>
+        </div>
+    </header>
+
+    <section id="products" class="py-32 px-6 md:px-20 bg-white">
+        <div class="flex flex-col items-center mb-20 text-center" data-aos="fade-up">
+            <h3 class="font-brand text-5xl text-brand-text mb-4">The Creation Station</h3>
+            <p class="text-lg text-brand-text/70 max-w-lg">Every kit is full of color, fun tools, and everything you need to make magic.</p>
+            <div class="w-24 h-2 bg-brand-blue mt-6 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <template x-for="product in products" :key="product.id">
+                <div class="product-card group bg-white p-6 rounded-3xl border-2 border-brand-text shadow-[6px_6px_0px_#99EDC3]" :style="'shadow-color:' + product.color" data-aos="fade-up">
+                    <div class="aspect-square overflow-hidden bg-gray-100 rounded-2xl mb-6 border-2 border-brand-text relative">
+                        <img :src="product.image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-brand-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <button @click="addToCart(product)" class="bg-brand-text text-white px-6 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-all">
+                                Add to bag +
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between items-start">
+                            <span class="px-3 py-1 bg-brand-lavender rounded-full border border-brand-text text-[10px] font-bold uppercase tracking-widest text-brand-text" x-text="product.type"></span>
+                            <span class="font-brand text-xl text-brand-primary" x-text="'$' + product.price"></span>
+                        </div>
+                        <h4 class="font-semibold text-lg text-brand-text leading-tight" x-text="product.name"></h4>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-32 bg-brand-mint/30 px-6 md:px-20 border-t-2 border-brand-text">
+        <div class="grid md:grid-cols-2 gap-20">
+            <div data-aos="fade-up">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 bg-brand-primary rounded-full flex items-center justify-center border-2 border-brand-text">
+                        <i class="fa-solid fa-face-smile text-white text-2xl"></i>
+                    </div>
+                    <span class="font-brand text-3xl text-brand-text">COLOR & <span class="text-brand-primary">COACH</span></span>
+                </div>
+                <p class="text-lg text-brand-text/80 max-w-sm mb-12">Show us your color! Tag your creations and join our vibrant community.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="w-14 h-14 rounded-full bg-white border-2 border-brand-text flex items-center justify-center hover:bg-brand-pink transition text-3xl text-brand-text shadow-[4px_4px_0px_#2D3436]"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#" target="_blank" class="w-35 h-18 rounded-full bg-white border-2 border-brand-text flex items-center justify-center hover:bg-brand-blue transition text-3xl text-brand-text shadow-[4px_4px_0px_#2D3436]">TWITTER</a>
+                </div>
+            </div>
+            
+            <form @submit.prevent="alert('Message Sent!')" class="space-y-6" data-aos="fade-up">
+                <input type="text" placeholder="Your Name" class="w-full bg-white border-2 border-brand-text p-5 rounded-2xl font-semibold outline-none focus:border-brand-primary focus:shadow-[4px_4px_0px_#FF6B6B] transition shadow-[4px_4px_0px_#2D3436]">
+                <input type="email" placeholder="Email Address" class="w-full bg-white border-2 border-brand-text p-5 rounded-2xl font-semibold outline-none focus:border-brand-primary focus:shadow-[4px_4px_0px_#FF6B6B] transition shadow-[4px_4px_0px_#2D3436]">
+                <textarea placeholder="Your Creative Inquiry..." class="w-full bg-white border-2 border-brand-text p-5 rounded-2xl font-semibold outline-none focus:border-brand-primary focus:shadow-[4px_4px_0px_#FF6B6B] h-32 transition shadow-[4px_4px_0px_#2D3436]"></textarea>
+                <button class="bg-brand-text text-white px-10 py-5 rounded-full font-brand text-lg tracking-wider border-2 border-brand-text shadow-[4px_4px_0px_#FFD1DC] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-300">Submit →</button>
+            </form>
+        </div>
+    </footer>
+
+    <div x-show="showCart" x-cloak class="fixed inset-0 z-50 overflow-hidden">
+        <div class="absolute inset-0 bg-brand-text/40 backdrop-blur-sm" @click="showCart = false"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col border-l-4 border-brand-text" x-transition:enter="transform transition ease-out duration-500" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0">
+                <div class="p-10 flex-1 overflow-y-auto">
+                    <div class="flex items-center justify-between mb-12">
+                        <h2 class="font-brand text-3xl tracking-wide text-brand-primary">Your Bag</h2>
+                        <button @click="showCart = false"><i class="fa-solid fa-circle-xmark text-3xl text-brand-text hover:text-brand-primary transition"></i></button>
+                    </div>
+
+                    <template x-if="cart.length === 0">
+                        <div class="text-center mt-24">
+                            <i class="fa-solid fa-face-frown text-6xl text-brand-mint mb-6"></i>
+                            <p class="font-semibold text-lg text-brand-text/60">Your bag is empty. Let's add some color!</p>
+                        </div>
+                    </template>
+
+                    <div class="space-y-8">
+                        <template x-for="(item, index) in cart" :key="index">
+                            <div class="flex gap-6 items-center p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                                <div class="w-20 h-20 bg-gray-100 shrink-0 rounded-xl overflow-hidden border border-brand-text">
+                                    <img :src="item.image" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-semibold text-base text-brand-text mb-1" x-text="item.name"></h5>
+                                    <p class="text-brand-primary font-bold text-sm" x-text="'₹' + item.price"></p>
+                                </div>
+                                <button @click="removeFromCart(index)" class="text-gray-400 hover:text-brand-primary transition text-xl"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="p-10 border-t-2 border-brand-text bg-brand-yellow/30">
+                    <div class="flex justify-between items-center mb-8">
+                        <span class="font-semibold text-lg text-brand-text">Your Colorful Total:</span>
+                        <span class="font-brand text-3xl text-brand-primary" x-text="'₹' + total"></span>
+                    </div>
+                    <button @click="alert('Securely routing to the Payment Palette...')" class="w-full bg-brand-text text-white py-5 rounded-2xl font-brand text-xl tracking-widest border-2 border-brand-text shadow-[6px_6px_0px_#99EDC3] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-300">Checkout Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').remove(), 1000);
+            }, 2500); // Gives time to see the animation
+        });
+
+        function shopApp() {
+            return {
+                showCart: false,
+                cartPulse: false,
+                cart: [],
+                products: [
+                    { id: 2, name: "Pop-Art Terrazzo Tray Kit", type: "Decor", price: 65, image: "https://images.squarespace-cdn.com/content/v1/54626363e4b056b758864df6/1575451347371-J2RGEOXYMUNJDC0DTPHX/FG_EV_Terrazzo+Tray.jpg?format=1500w" },
+                    { id: 3, name: "Vibrant Macrame Wall Hanging", type: "Textiles", price: 70, image: "https://m.media-amazon.com/images/I/51Oj4kQh+jL._SY300_SX300_QL70_FMwebp_.jpg" },
+                    { id: 4, name: "Pastel Cement Planter Trio", type: "Botanics", price: 40, image: "https://m.media-amazon.com/images/I/71D-v4LFnIL._SX569_.jpg" },
+                    { id: 5, name: "Dried Flower Resin Clock Kit", type: "Chronos", price: 85, image: "https://gifticious.in/wp-content/uploads/2025/08/imgi_1_il_794xN.6607328278_q2rs.jpg" },
+                ],
+                addToCart(product) {
+                    this.cart.push(product);
+                    this.cartPulse = true;
+                    setTimeout(() => this.cartPulse = false, 500);
+                },
+                removeFromCart(index) {
+                    this.cart.splice(index, 1);
+                },
+                get total() {
+                    return this.cart.reduce((sum, item) => sum + item.price, 0);
+                
+                }
+            }
+        }
+    </script>
+</body>
+</html>
